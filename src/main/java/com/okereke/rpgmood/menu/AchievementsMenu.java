@@ -17,7 +17,7 @@ import java.util.Map;
 public class AchievementsMenu implements RPGMoodMenu {
 
     private static final int SLOT_BACK = 0;
-    private static final int[] CATEGORY_SLOTS = {2, 3, 4, 5, 6};
+    private static final int[] CATEGORY_SLOTS = {2, 3, 4, 5};
     private static final int[] ACHIEVEMENT_SLOTS = {
             9, 10, 11, 12, 13, 14, 15, 16, 17,
             18, 19, 20, 21, 22, 23, 24, 25, 26
@@ -27,7 +27,6 @@ public class AchievementsMenu implements RPGMoodMenu {
             AchievementManager.Category.EXPLORATION, Material.COMPASS,
             AchievementManager.Category.COMBAT, Material.IRON_SWORD,
             AchievementManager.Category.SURVIVAL, Material.TOTEM_OF_UNDYING,
-            AchievementManager.Category.FARMING, Material.WHEAT,
             AchievementManager.Category.LOOT, Material.CHEST
     );
 

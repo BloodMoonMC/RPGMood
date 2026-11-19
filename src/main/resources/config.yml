@@ -8,6 +8,10 @@ settings:
   # How long zone announcement titles remain fully visible, in seconds.
   zone_title_duration_seconds: 2
 
+# Shared season cycle used by seasonal mob behavior and survival achievements.
+seasons:
+  days_per_season: 30
+
 # Organic, permanently-persisted zone clusters — replaces the old fixed grid for "unclaimed"
 # wilderness (see zones.yml for the curated zones checked first). A cluster is created once,
 # the first time a player reaches a chunk with no existing zone, by flood-filling every

@@ -1,8 +1,6 @@
 package com.okereke.rpgmood;
 
-import com.okereke.rpgmood.farming.CropQuality;
 import com.okereke.rpgmood.farming.SeasonManager;
-import com.okereke.rpgmood.farming.animal.AnimalType;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.EntityType;
@@ -22,13 +20,13 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Tracks and persists player achievements related to exploration, combat, farming, survival,
+ * Tracks and persists player achievements related to exploration, combat, survival,
  * and (softly) RPGLoot loot. Hot progress checks use an in-memory cache; only changed achievement
- * rows are batched to SQLite, avoiding disk work in combat, movement, and farming callbacks.
+ * rows are batched to SQLite, avoiding disk work in combat and movement callbacks.
  */
 public class AchievementManager {
 
-    public enum Category { EXPLORATION, COMBAT, SURVIVAL, FARMING, LOOT }
+    public enum Category { EXPLORATION, COMBAT, SURVIVAL, LOOT }
 
     public record Achievement(String id, String name, String description, String icon, Category category) {}
 
@@ -52,16 +50,8 @@ public class AchievementManager {
             new Achievement("night_owl", "Night Owl", "Survive 30 nights", "🦉", Category.SURVIVAL),
             new Achievement("storm_chaser", "Storm Chaser", "Get struck by lightning and survive", "🌪️", Category.SURVIVAL),
             new Achievement("death_tourist", "Death Tourist", "Die in 8 different biomes", "💀", Category.SURVIVAL),
-            // -- Farming --
-            new Achievement("farmer", "Farmer", "Harvest 50 crops", "🌾", Category.FARMING),
-            new Achievement("master_farmer", "Master Farmer", "Harvest a Gold-quality crop", "🌟", Category.FARMING),
-            new Achievement("chef", "Chef", "Cook 10 recipes", "🍳", Category.FARMING),
-            new Achievement("gourmet", "Gourmet", "Cook all recipes", "👨‍🍳", Category.FARMING),
-            new Achievement("seasons_first", "First of the Season", "Witness a season change", "🌸", Category.FARMING),
-            new Achievement("four_seasons", "Four Seasons", "Witness all 4 seasons change", "🌈", Category.FARMING),
-            new Achievement("noahs_ark", "Noah's Ark", "Own one of every animal type", "🐄", Category.FARMING),
-            new Achievement("beloved", "Beloved", "Get any animal to max affection", "💕", Category.FARMING),
-            new Achievement("green_thumb", "Green Thumb", "Harvest a Gold-quality crop of every crop type", "🏵️", Category.FARMING),
+            new Achievement("seasons_first", "First of the Season", "Witness a season change", "🌸", Category.SURVIVAL),
+            new Achievement("four_seasons", "Four Seasons", "Witness all 4 seasons change", "🌈", Category.SURVIVAL),
             // -- Loot (RPGLoot integration — unreachable if RPGLoot isn't installed) --
             new Achievement("legendary_hunter", "Legendary Hunter", "Obtain your first Legendary-rarity item", "💎", Category.LOOT),
             new Achievement("relic_bearer", "Relic Bearer", "Obtain your first Artifact", "🗝️", Category.LOOT),
@@ -158,7 +148,8 @@ public class AchievementManager {
     }
 
     public int getUnlockedCount(Player player) {
-        return getPlayerAchievements(player).size();
+        Map<String, Long> unlocked = progressFor(player).unlocked;
+        return (int) ALL_ACHIEVEMENTS.stream().filter(achievement -> unlocked.containsKey(achievement.id())).count();
     }
 
     // -- Progress events --
@@ -216,46 +207,7 @@ public class AchievementManager {
         }
     }
 
-    /** Called on every crop harvest. Tracks cumulative harvests for farmer, and distinct Gold-quality crop types for green_thumb. */
-    public void onCropHarvested(Player player, String cropType, CropQuality quality) {
-        int count = incrementProgress(player, "crop_harvests");
-        for (String id : achievementsForCount(count, new int[]{50}, new String[]{"farmer"})) {
-            unlock(player, id);
-        }
-        if (quality == CropQuality.GOLD) {
-            unlock(player, "master_farmer");
-            List<String> goldTypes = addToProgressSet(player, "gold_crop_types", cropType);
-            int totalCropTypes = plugin.getCropManager().getCropDefinitions().size();
-            if (totalCropTypes > 0 && goldTypes.size() >= totalCropTypes) {
-                unlock(player, "green_thumb");
-            }
-        }
-    }
-
-    /** Called after a player newly discovers a recipe. Compares against the total recipe count for chef/gourmet. */
-    public void onRecipeDiscovered(Player player, int discoveredCount, int totalRecipes) {
-        for (String id : achievementsForCount(discoveredCount, new int[]{10}, new String[]{"chef"})) {
-            unlock(player, id);
-        }
-        if (totalRecipes > 0 && discoveredCount >= totalRecipes) {
-            unlock(player, "gourmet");
-        }
-    }
-
-    /** Called when a player claims (befriends or breeds) an animal. Tracks distinct animal types owned for noahs_ark. */
-    public void onAnimalClaimed(Player player, AnimalType type) {
-        List<String> owned = addToProgressSet(player, "animal_types_owned", type.name());
-        if (owned.size() >= AnimalType.values().length) {
-            unlock(player, "noahs_ark");
-        }
-    }
-
-    /** Called whenever an animal's affection changes. Unlocks beloved if it reached max (5 hearts). */
-    public void onAnimalMaxAffection(Player player) {
-        unlock(player, "beloved");
-    }
-
-    /** Called once per season change from SeasonManager.advanceDay(). Unlocks seasons_first and tracks distinct seasons for four_seasons. */
+    /** Called once per season change from SeasonManager.advanceDay(). */
     public void onSeasonChanged(SeasonManager.Season season) {
         for (Player player : Bukkit.getOnlinePlayers()) {
             unlock(player, "seasons_first");

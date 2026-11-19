@@ -1,6 +1,6 @@
 package com.okereke.rpgmood.farming;
 
-/** Quality tiers for Harvest Moon-style crops. Affects cooking results and sell value. */
+/** Legacy quality type retained because the public PlayerCropHarvestEvent API exposes it. */
 public enum CropQuality {
     BRONZE(1, "§6"),
     SILVER(2, "§7"),

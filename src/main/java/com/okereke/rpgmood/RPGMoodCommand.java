@@ -55,16 +55,6 @@ public class RPGMoodCommand implements CommandExecutor, TabCompleter {
             }
             plugin.getConfigManager().reload();
             plugin.getMobScalingService().invalidateStructureCache();
-            // Reload farming data
-            if (plugin.getCropManager() != null) {
-                plugin.getCropManager().reload();
-            }
-            if (plugin.getRecipeManager() != null) {
-                plugin.getRecipeManager().reload();
-            }
-            if (plugin.getAnimalManager() != null) {
-                plugin.getAnimalManager().reload();
-            }
             if (plugin.getAchievementManager() != null) {
                 plugin.getAchievementManager().reload();
             }
@@ -176,7 +166,9 @@ public class RPGMoodCommand implements CommandExecutor, TabCompleter {
         }
 
         AchievementManager achievements = plugin.getAchievementManager();
-        int unlockedCount = achievements.getUnlockedCount(player);
+        int unlockedCount = (int) AchievementManager.ALL_ACHIEVEMENTS.stream()
+                .filter(achievement -> achievements.hasUnlocked(player, achievement.id()))
+                .count();
         int total = AchievementManager.ALL_ACHIEVEMENTS.size();
 
         player.sendMessage(Component.text("=== Achievements (" + unlockedCount + "/" + total + ") ===").color(NamedTextColor.GOLD));
@@ -282,17 +274,11 @@ public class RPGMoodCommand implements CommandExecutor, TabCompleter {
         long xpForNext = PlayerLevelService.xpForLevel(level + 1);
         long into = xp - xpForCurrent;
         long needed = xpForNext - xpForCurrent;
-        int animalCapBonus = levels.getAnimalCapBonus(player);
-
         player.sendMessage(Component.text("=== RPGMood Level ===").color(NamedTextColor.GOLD));
         player.sendMessage(Component.text("Level: ").color(NamedTextColor.GRAY).append(Component.text(level, NamedTextColor.WHITE)));
         player.sendMessage(Component.text("XP: ").color(NamedTextColor.GRAY)
                 .append(Component.text(into + " / " + needed, NamedTextColor.YELLOW))
                 .append(Component.text(" to next level", NamedTextColor.GRAY)));
-        if (animalCapBonus > 0) {
-            player.sendMessage(Component.text("Animal cap bonus: ").color(NamedTextColor.GRAY)
-                    .append(Component.text("+" + animalCapBonus, NamedTextColor.GREEN)));
-        }
         player.sendMessage(Component.text("Earn XP by killing scaled mobs and discovering new zones.", NamedTextColor.DARK_GRAY));
         return true;
     }

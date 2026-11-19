@@ -13,9 +13,6 @@ commands:
     usage: /diary
     aliases: [diario]
     permission: rpgmood.player.diary
-  rpgmood-farm:
-    description: RPGMood farming commands
-    usage: /rpgmood-farm <season|crops|recipes [all]|animal list>
 permissions:
   rpgmood.admin:
     default: op
@@ -24,22 +21,6 @@ permissions:
   rpgmood.player.toggle:
     default: true
   rpgmood.player.leaderboard:
-    default: true
-  rpgmood.player.farming:
-    default: true
-    description: Grants all /rpgmood-farm subcommands (shorthand for the 4 nodes below)
-    children:
-      rpgmood.player.farming.season: true
-      rpgmood.player.farming.crops: true
-      rpgmood.player.farming.recipes: true
-      rpgmood.player.farming.animal: true
-  rpgmood.player.farming.season:
-    default: true
-  rpgmood.player.farming.crops:
-    default: true
-  rpgmood.player.farming.recipes:
-    default: true
-  rpgmood.player.farming.animal:
     default: true
   rpgmood.player.achievements:
     default: true
