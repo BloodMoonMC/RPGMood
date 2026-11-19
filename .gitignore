@@ -1,0 +1,10 @@
+target/
+dependency-reduced-pom.xml
+*.class
+*.iml
+.idea/
+*.log
+.claude/
+test-server/
+.vscode
+RPGMood.code-workspace
