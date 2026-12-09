@@ -25,5 +25,5 @@
 ## Configuration, integrations, and presentation
 - `ConfigManager` merges/reloads `config.yml`, `triggers.yml`, and `subzones.yml`; the plugin entry point separately merges `farming.yml`. Existing server values are retained by the merge utility while newly bundled defaults are introduced.
 - Commands are declared in `plugin.yml` and assigned executors by `RPGMoodPlugin`. Menus and listener classes provide GUI flows; `MessageService` centralizes ambient message delivery.
-- PlaceholderAPI expansion and bStats metrics are conditionally initialized. SquareMap is optional and exposed through `SquareMapHook`; RPGLoot-related behavior is soft/integration-oriented rather than a declared hard dependency.
+- PlaceholderAPI expansion and bStats metrics are conditionally initialized. SquareMap is optional and exposed through `SquareMapHook`; startup is gated by `square_map.enabled` (default true, restart required). RPGLoot-related behavior is soft/integration-oriented rather than a declared hard dependency.
 - Public Bukkit events under `api` expose selected gameplay changes such as scaling, crop harvest, death messages, and zone changes.

@@ -81,7 +81,8 @@ public class RPGMoodPlugin extends JavaPlugin {
         this.zoneClusterService = new ZoneClusterService(this);
         // SquareMapHook imports squaremap-api; constructing it when squaremap isn't
         // installed triggers NoClassDefFoundError. Only load the class if present.
-        if (Bukkit.getPluginManager().getPlugin("squaremap") != null) {
+        if (getConfig().getBoolean("square_map.enabled", true)
+                && Bukkit.getPluginManager().getPlugin("squaremap") != null) {
             this.squareMapHook = new SquareMapHook(this);
             this.squareMapHook.enable();
         }

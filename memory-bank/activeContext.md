@@ -1,10 +1,10 @@
 # Active Context
 
-- Current task: initialize project memory-bank documentation from the existing implementation; no source changes are part of this task.
-- Core brief: `/mnt/2tb_hdd/NextCloud/Development/Minecraft/RPGMood/memory-bank/projectbrief.md`.
-- Main lifecycle and feature wiring: `RPGMoodPlugin`; main package is `com.okereke.rpgmood`, with `mob`, `farming`, `farming.animal`, `menu`, `storage`, and `api` subpackages.
-- Persistence is SQLite in `plugins/RPGMood/rpgmood.db`, accessed through `SQLiteDatabase`; gameplay state uses in-memory caches and queued database writes.
-- Configuration defaults live in `src/main/resources/`; runtime config, triggers, and subzones are merged/reloaded by `ConfigManager`, while farming defaults are merged by the plugin entry point.
-- The build declares Java release 25 and Paper API `26.3.build.242-stable`; `plugin.yml` declares API version `26.3`.
-- Areas documented include mob scaling, death/journal flow, zone discovery/clusters, persistence relationships, optional integrations, and observed operational/performance risks.
-- Working-tree/git status could not be checked because the project directory is not inside a Git repository.
+- Current task: added a restart-required SquareMap integration toggle, defaulting to enabled to preserve existing behavior.
+- `square_map.enabled` is read during `RPGMoodPlugin.onEnable()` before creating `SquareMapHook`; disabled mode leaves the hook null while zone clustering and persistence continue.
+- The bundled `config.yml` documents that changing the toggle requires a server restart. Existing config files gain the key through the existing `ConfigManager` merge path.
+- Build: `mvn package` succeeded. Local Purpur startup succeeded with the toggle false; SquareMap is not installed in the test server, so layer suppression could not be directly observed.
+- Test server was gracefully stopped after testing, and its original plugin JAR and config were restored.
+- Core brief: `/home/christian/Development/Minecraft/Plugins/RPGMood/memory-bank/projectbrief.md`.
+- Main lifecycle is `RPGMoodPlugin`; persistence uses SQLite via `SQLiteDatabase`; config defaults are bundled under `src/main/resources/` and merged at startup.
+- Git status is available; this task's tracked changes are the config, startup gate, and memory-bank files.

@@ -25,6 +25,8 @@ dynamic_zones:
 # cluster as a borderless, semi-transparent rectangle on the web map, colored by local danger,
 # with the zone name shown on hover. No effect if SquareMap isn't installed.
 square_map:
+  # Enable RPGMood's SquareMap layer. Changing this setting requires a server restart.
+  enabled: true
   layer_priority: 3
   zone_fill_opacity: 0.18
 
