@@ -1,6 +1,6 @@
 # Technical Context
 
-- Build: Maven project, coordinates `com.okereke:rpgmood:1.16.1`; configured final JAR name is `RPGMood-BMC-1.16.1`.
+- Build: Maven project, coordinates `com.okereke:rpgmood:1.16.2`; configured final JAR name is `RPGMood-BMC-1.16.2`.
 - Language/runtime target: Java release 25 (`maven.compiler.release`).
 - Server API: Paper API `26.3.build.242-stable`, provided scope; plugin descriptor uses API version `26.3`.
 - Other declared dependencies: PlaceholderAPI 2.11.6 (provided), SquareMap API 1.3.6 (provided), SQLite JDBC 3.54.1.0, bStats Bukkit 3.0.2, and JUnit Jupiter 5.10.2 for tests.
@@ -12,4 +12,4 @@
 - Config reload/merge entry points are `ConfigManager` and `ConfigMerge`; config defaults are merged into existing server files rather than relying only on first-run resource copying.
 - Season duration is configured by `seasons.days_per_season` in `config.yml`.
 - Existing tests are JUnit tests under `src/test/java`; the project build command is Maven (`mvn test` or `mvn package`).
-- Project version is `1.16.1` in both `pom.xml` and `plugin.yml`; Paper API remains 26.3.
+- Project version is `1.16.2` in both `pom.xml` and `plugin.yml`; Paper API remains 26.3.
