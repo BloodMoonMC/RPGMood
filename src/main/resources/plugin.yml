@@ -1,5 +1,5 @@
 name: RPGMood
-version: 1.15.0-sqlite
+version: 1.16.1
 main: com.okereke.rpgmood.RPGMoodPlugin
 api-version: '26.3'
 author: Okereke

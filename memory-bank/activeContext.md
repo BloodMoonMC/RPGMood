@@ -1,11 +1,9 @@
 # Active Context
 
-- Current task: remove farming and animal-husbandry gameplay while preserving all mob behavior, seasonal mob behavior, RPGLoot integration, zones, and unrelated progression.
-- Core brief: `/mnt/2tb_hdd/NextCloud/Development/Minecraft/RPGMood/memory-bank/projectbrief.md`.
-- Main lifecycle and feature wiring: `RPGMoodPlugin`; main package is `com.okereke.rpgmood`, with `mob`, `farming` (season cycle and legacy public API type), `menu`, `storage`, and `api` subpackages.
-- Persistence is SQLite in `plugins/RPGMood/rpgmood.db`, accessed through `SQLiteDatabase`; gameplay state uses in-memory caches and queued database writes.
-- Configuration defaults live in `src/main/resources/`; runtime config, triggers, and subzones are merged/reloaded by `ConfigManager`. Season duration is `seasons.days_per_season`.
-- The build declares Java release 25 and Paper API `26.3.build.242-stable`; `plugin.yml` declares API version `26.3`.
-- Farming/animal handlers, tasks, commands, menus, achievements, bundled config, and husbandry-only `/rpgmood level` display are removed. Legacy animal/farming-achievement rows remain dormant; obsolete IDs do not inflate displayed totals. The legacy animal-cap API and level-up notification remain unchanged.
-- Mob scaling, affixes, AI/combat, spawn protection, announcements/rewards, RPGLoot integration, seasonal mob effects, zone discovery, death messages, and unrelated progression remain wired.
-- The latest clean build passed with 29 tests. Confirm the test-server JAR checksum matches the final build before recording runtime validation in `test-server/report.md`.
+- Current state: project/plugin release metadata is `1.16.1`; the verified Maven artifact is `target/RPGMood-BMC-1.16.1.jar`.
+- The active Git branch is `remove-farming`; its current source has farming and animal-husbandry gameplay removed.
+- Main lifecycle and feature wiring: `RPGMoodPlugin`; packages include `mob`, `farming` (shared season cycle and compatibility type), `menu`, `storage`, and `api`.
+- Persistence uses SQLite through `SQLiteDatabase`; configuration defaults and reloads are managed by `ConfigManager` and `ConfigMerge`.
+- Build target remains Java 25 and Paper API `26.3.build.242-stable`; the project/plugin version and output JAR name were updated without changing build dependencies or compiler settings.
+- Animal-husbandry listeners, tasks, commands, menus, and runtime tracking are absent on this branch. Legacy animal rows remain dormant in existing databases.
+- `mvn clean package` passed all 29 tests. Local Purpur 26.3 startup loaded RPGMood 1.16.1 and RPGLoot 0.9.6, reached `Done`, and shut down gracefully. Original test-server plugin JAR/configs were restored; see `test-server/report.md` for hashes and details.
