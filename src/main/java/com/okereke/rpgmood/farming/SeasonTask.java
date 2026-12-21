@@ -3,10 +3,7 @@ package com.okereke.rpgmood.farming;
 import com.okereke.rpgmood.RPGMoodPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
-/**
- * Advances the season by one in-game day every 24000 ticks (20 minutes = 1 MC day).
- * Each season lasts {@code season_length_days} Minecraft days (default 30 ≈ 10 hours real time).
- */
+/** Advances the shared season and survival-day clock once per 24000 server ticks. */
 public class SeasonTask extends BukkitRunnable {
 
     private final RPGMoodPlugin plugin;
@@ -18,13 +15,8 @@ public class SeasonTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        if (!plugin.getConfig().getBoolean("farming.enabled", true)) {
-            return;
-        }
-
         mcDayCounter++;
 
-        // Advance season every 24000 ticks (one full MC day/night cycle)
         if (mcDayCounter >= 24000) {
             mcDayCounter = 0;
             plugin.getSeasonManager().advanceDay();

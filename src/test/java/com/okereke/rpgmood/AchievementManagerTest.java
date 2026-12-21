@@ -40,12 +40,6 @@ class AchievementManagerTest {
     }
 
     @Test
-    void singleThresholdMatchesFarmerAchievement() {
-        List<String> result = AchievementManager.achievementsForCount(50, new int[]{50}, new String[]{"farmer"});
-        assertEquals(List.of("farmer"), result);
-    }
-
-    @Test
     void catalogHasNoDuplicateIds() {
         Set<String> seen = new HashSet<>();
         for (AchievementManager.Achievement ach : AchievementManager.ALL_ACHIEVEMENTS) {
@@ -61,6 +55,14 @@ class AchievementManagerTest {
             assertFalse(ach.description().isBlank(), "Blank description for " + ach.id());
             assertFalse(ach.icon().isBlank(), "Blank icon for " + ach.id());
         }
+    }
+
+    @Test
+    void farmingAchievementsAreAbsentAndSeasonAchievementsRemainSurvival() {
+        assertFalse(AchievementManager.ALL_ACHIEVEMENTS.stream().anyMatch(a -> a.category().name().equals("FARMING")));
+        assertTrue(AchievementManager.ALL_ACHIEVEMENTS.stream()
+                .filter(a -> a.id().equals("seasons_first") || a.id().equals("four_seasons"))
+                .allMatch(a -> a.category() == AchievementManager.Category.SURVIVAL));
     }
 
     @Test

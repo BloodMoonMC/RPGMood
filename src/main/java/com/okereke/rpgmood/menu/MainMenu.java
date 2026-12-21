@@ -21,8 +21,6 @@ public class MainMenu implements RPGMoodMenu {
     private static final int SLOT_ACHIEVEMENTS = 11;
     private static final int SLOT_ZONE = 12;
     private static final int SLOT_LEADERBOARD = 13;
-    private static final int SLOT_FARMING = 14;
-    private static final int SLOT_ANIMALS = 15;
     private static final int SLOT_RPGLOOT = 16;
     private static final int SLOT_LEVEL = 20;
     private static final int SLOT_SETTINGS = 22;
@@ -60,15 +58,6 @@ public class MainMenu implements RPGMoodMenu {
         inventory.setItem(SLOT_LEADERBOARD, MenuUtil.icon(Material.DIAMOND_SWORD,
                 Component.text("🏅 Leaderboard", NamedTextColor.YELLOW),
                 List.of(Component.text("Top 10 by deaths, zones, or mob level.", NamedTextColor.GRAY))));
-
-        inventory.setItem(SLOT_FARMING, MenuUtil.icon(Material.WHEAT,
-                Component.text("🌾 Farming", NamedTextColor.YELLOW),
-                List.of(Component.text("Current season and its crops.", NamedTextColor.GRAY))));
-
-        inventory.setItem(SLOT_ANIMALS, MenuUtil.icon(Material.HAY_BLOCK,
-                Component.text("🐄 My Animals", NamedTextColor.YELLOW),
-                List.of(Component.text("Your befriended cows, chickens,", NamedTextColor.GRAY),
-                        Component.text("sheep, and goats.", NamedTextColor.GRAY))));
 
         if (Bukkit.getPluginManager().getPlugin("RPGLoot") != null) {
             inventory.setItem(SLOT_RPGLOOT, MenuUtil.icon(Material.NETHERITE_SWORD,
@@ -121,16 +110,6 @@ public class MainMenu implements RPGMoodMenu {
                 LeaderboardMenu leaderboard = new LeaderboardMenu(plugin);
                 leaderboard.render();
                 player.openInventory(leaderboard.getInventory());
-            }
-            case SLOT_FARMING -> {
-                FarmingMenu farming = new FarmingMenu(plugin);
-                farming.render();
-                player.openInventory(farming.getInventory());
-            }
-            case SLOT_ANIMALS -> {
-                AnimalsMenu animals = new AnimalsMenu(plugin);
-                animals.renderFor(player);
-                player.openInventory(animals.getInventory());
             }
             case SLOT_RPGLOOT -> {
                 if (Bukkit.getPluginManager().getPlugin("RPGLoot") == null) return;

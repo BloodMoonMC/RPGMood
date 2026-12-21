@@ -51,7 +51,7 @@ public class PlayerLevelService {
         return Math.round(100 * Math.pow(level, 1.5));
     }
 
-    /** Passive perk: +1 to the animal ownership cap per 5 levels. Works for offline players too. */
+    /** Passive perk: +1 to the animal ownership cap per 5 levels. */
     public int getAnimalCapBonus(UUID uuid) {
         return getLevel(uuid) / ANIMAL_CAP_PER_LEVELS;
     }

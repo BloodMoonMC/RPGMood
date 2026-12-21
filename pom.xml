@@ -5,7 +5,7 @@
 
     <groupId>com.okereke</groupId>
     <artifactId>rpgmood</artifactId>
-    <version>1.15.0-sqlite</version>
+    <version>1.16.1</version>
     <packaging>jar</packaging>
 
     <name>RPGMood</name>
@@ -65,7 +65,7 @@
     </dependencies>
 
     <build>
-        <finalName>RPGMood-BMC-1.15.1</finalName>
+        <finalName>RPGMood-BMC-1.16.1</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

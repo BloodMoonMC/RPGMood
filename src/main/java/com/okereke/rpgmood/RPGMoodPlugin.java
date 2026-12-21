@@ -1,17 +1,7 @@
 package com.okereke.rpgmood;
 
-import com.okereke.rpgmood.farming.CropManager;
-import com.okereke.rpgmood.farming.FarmingCommand;
-import com.okereke.rpgmood.farming.RecipeManager;
 import com.okereke.rpgmood.farming.SeasonManager;
 import com.okereke.rpgmood.farming.SeasonTask;
-import com.okereke.rpgmood.farming.animal.AnimalManager;
-import com.okereke.rpgmood.farming.animal.listener.AnimalBreedListener;
-import com.okereke.rpgmood.farming.animal.listener.AnimalFeedTask;
-import com.okereke.rpgmood.farming.animal.listener.AnimalInteractListener;
-import com.okereke.rpgmood.farming.animal.listener.AnimalProductTask;
-import com.okereke.rpgmood.farming.listener.CookingListener;
-import com.okereke.rpgmood.farming.listener.CropListener;
 import com.okereke.rpgmood.menu.RPGMoodMenuListener;
 import com.okereke.rpgmood.mob.AdvancedAiService;
 import com.okereke.rpgmood.mob.BowAimListener;
@@ -41,9 +31,6 @@ public class RPGMoodPlugin extends JavaPlugin {
     private SeasonManager seasonManager;
     private AchievementManager achievementManager;
     private MessageService messageService;
-    private CropManager cropManager;
-    private RecipeManager recipeManager;
-    private AnimalManager animalManager;
     private DiarioCommand diarioCommand;
     private ZoneDiscoveryService zoneDiscoveryService;
     private PlayerLevelService playerLevelService;
@@ -56,11 +43,6 @@ public class RPGMoodPlugin extends JavaPlugin {
     public void onEnable() {
         instance = this;
 
-        // config.yml/triggers.yml are merged (new keys added, existing values kept)
-        // inside ConfigManager's constructor via reload(). farming.yml has no owning manager
-        // class, so it's merged here directly.
-        ConfigMerge.mergeAndSave(this, "farming.yml");
-
         this.database = new SQLiteDatabase(this);
         this.configManager = new ConfigManager(this);
         this.zoneManager = new ZoneManager(this);
@@ -72,9 +54,6 @@ public class RPGMoodPlugin extends JavaPlugin {
         this.seasonManager = new SeasonManager(this);
         this.achievementManager = new AchievementManager(this);
         this.messageService = new MessageService(this);
-        this.cropManager = new CropManager(this);
-        this.recipeManager = new RecipeManager(this);
-        this.animalManager = new AnimalManager(this);
         this.zoneDiscoveryService = new ZoneDiscoveryService(this);
         this.playerLevelService = new PlayerLevelService(this);
         this.subzoneManager = new SubzoneManager(this);
@@ -95,19 +74,11 @@ public class RPGMoodPlugin extends JavaPlugin {
         getCommand("diary").setExecutor(diarioCommand);
         getCommand("diary").setTabCompleter(diarioCommand);
 
-        FarmingCommand farmingCommand = new FarmingCommand(this);
-        getCommand("rpgmood-farm").setExecutor(farmingCommand);
-        getCommand("rpgmood-farm").setTabCompleter(farmingCommand);
-
         Bukkit.getPluginManager().registerEvents(new ZoneListener(this), this);
         Bukkit.getPluginManager().registerEvents(new BlockListener(this), this);
         Bukkit.getPluginManager().registerEvents(new MobSpawnListener(this), this);
         Bukkit.getPluginManager().registerEvents(new MobDeathListener(this), this);
         Bukkit.getPluginManager().registerEvents(new DeathMessageListener(this), this);
-        Bukkit.getPluginManager().registerEvents(new CropListener(this), this);
-        Bukkit.getPluginManager().registerEvents(new CookingListener(this), this);
-        Bukkit.getPluginManager().registerEvents(new AnimalInteractListener(this), this);
-        Bukkit.getPluginManager().registerEvents(new AnimalBreedListener(this), this);
         Bukkit.getPluginManager().registerEvents(new LightningListener(this), this);
         Bukkit.getPluginManager().registerEvents(new PlayerConnectionListener(this), this);
         Bukkit.getPluginManager().registerEvents(new RPGMoodMenuListener(), this);
@@ -123,8 +94,6 @@ public class RPGMoodPlugin extends JavaPlugin {
         new MobAffixAuraTask(this).runTaskTimer(this, 0L, 20L);
         new SmartAggroTask(this).runTaskTimer(this, 20L, 20L);
         new SeasonTask(this).runTaskTimer(this, 0L, 1L);
-        new AnimalProductTask(this).runTaskTimer(this, 0L, 20L);
-        new AnimalFeedTask(this).runTaskTimer(this, 0L, 1200L);
 
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
             new RPGMoodExpansion(this).register();
@@ -148,7 +117,6 @@ public class RPGMoodPlugin extends JavaPlugin {
         if (squareMapHook != null) {
             squareMapHook.disable();
         }
-        if (animalManager != null) animalManager.flush();
         if (achievementManager != null) achievementManager.flush();
         if (database != null) database.close();
         getLogger().info("RPGMood disabled.");
@@ -168,9 +136,6 @@ public class RPGMoodPlugin extends JavaPlugin {
     public SeasonManager getSeasonManager() { return seasonManager; }
     public AchievementManager getAchievementManager() { return achievementManager; }
     public MessageService getMessageService() { return messageService; }
-    public CropManager getCropManager() { return cropManager; }
-    public RecipeManager getRecipeManager() { return recipeManager; }
-    public AnimalManager getAnimalManager() { return animalManager; }
     public DiarioCommand getDiarioCommand() { return diarioCommand; }
     public ZoneDiscoveryService getZoneDiscoveryService() { return zoneDiscoveryService; }
     public PlayerLevelService getPlayerLevelService() { return playerLevelService; }
